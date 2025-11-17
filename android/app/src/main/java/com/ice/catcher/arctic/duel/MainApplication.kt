@@ -1,4 +1,4 @@
-package com.icecatcherarcticduel
+package com.ice.catcher.arctic.duel
 
 import android.app.Application
 import com.facebook.react.PackageList
