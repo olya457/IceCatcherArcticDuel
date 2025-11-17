@@ -11,26 +11,36 @@ const App: React.FC = () => {
     let currentState: AppStateStatus = AppState.currentState;
 
     (async () => {
-      const musicOn = (await AsyncStorage.getItem(MUSIC_KEY)) === 'true';
+      const stored = await AsyncStorage.getItem(MUSIC_KEY);
+    
+      const musicOn = stored === null ? true : stored === 'true';
+
+      if (stored === null) {
+        await AsyncStorage.setItem(MUSIC_KEY, 'true');
+      }
+
       if (musicOn && currentState === 'active') {
-        Music.start();
+        await Music.start();
       }
     })();
 
-    const sub = AppState.addEventListener('change', async (nextState) => {
+    const sub = AppState.addEventListener('change', async nextState => {
       if (nextState === currentState) return;
       currentState = nextState;
 
-      const musicOn = (await AsyncStorage.getItem(MUSIC_KEY)) === 'true';
+      const stored = await AsyncStorage.getItem(MUSIC_KEY);
+      const musicOn = stored === null ? true : stored === 'true';
+
       if (!musicOn) {
-        Music.stop();
+     
+        await Music.stop();
         return;
       }
 
       if (nextState === 'active') {
-        Music.start();
+        await Music.start();
       } else {
-        Music.stop();
+        await Music.stop();
       }
     });
 

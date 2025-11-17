@@ -25,28 +25,32 @@ async function ensurePlayer() {
   ]);
 
   await TrackPlayer.setRepeatMode(RepeatMode.Queue);
-
   initialized = true;
 }
 
 export const Music = {
   async start() {
     await ensurePlayer();
-
-    const state = await TrackPlayer.getState();
-    if (state !== State.Playing) {
-      await TrackPlayer.play();
+    try {
+      const state = await TrackPlayer.getState();
+      if (state !== State.Playing) {
+        await TrackPlayer.play();
+      }
+    } catch {
+ 
     }
   },
 
   async stop() {
     if (!initialized) return;
-
     try {
-      await TrackPlayer.pause();
-      await TrackPlayer.seekTo(0);
+      const state = await TrackPlayer.getState();
+      if (state === State.Playing || state === State.Paused) {
+        await TrackPlayer.pause();
+        await TrackPlayer.seekTo(0);
+      }
     } catch {
-    
+  
     }
   },
 

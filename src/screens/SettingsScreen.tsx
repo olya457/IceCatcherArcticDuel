@@ -31,6 +31,7 @@ const SFX_KEY = 'ICE_CATCHER_SFX_ON';
 const SettingsScreen: React.FC<Props> = ({ navigation }) => {
   const [musicOn, setMusicOn] = useState<boolean>(true);
   const [sfxOn, setSfxOn] = useState<boolean>(true);
+
   useEffect(() => {
     const loadSettings = async () => {
       try {
@@ -43,8 +44,8 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
 
         setMusicOn(musicEnabled);
         setSfxOn(sfxEnabled);
-        await Music.setEnabled(musicEnabled);
       } catch {
+       
       }
     };
     loadSettings();
@@ -52,10 +53,12 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
 
   const handleToggleMusic = async (value: boolean) => {
     setMusicOn(value);
+   
     Music.setEnabled(value).catch(() => {});
     try {
       await AsyncStorage.setItem(MUSIC_KEY, String(value));
     } catch {
+  
     }
   };
 
@@ -67,9 +70,7 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
     }
   };
 
-  const handleBack = () => {
-    navigation.goBack();
-  };
+  const handleBack = () => navigation.goBack();
 
   const handleDeleteSessions = () => {
     Alert.alert(
@@ -107,6 +108,7 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
 
           <View style={styles.headerRightPlaceholder} />
         </View>
+
         <View style={styles.cardWrapper}>
           <Image source={TEXT_CARD_BG} style={styles.cardBg} resizeMode="stretch" />
           <View style={styles.cardContent}>
@@ -131,6 +133,7 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
             </View>
           </View>
         </View>
+
         <View style={[styles.cardWrapper, { marginTop: 32 }]}>
           <Image source={TEXT_CARD_BG} style={styles.cardBg} resizeMode="stretch" />
           <View style={styles.cardContent}>
@@ -155,16 +158,13 @@ const SettingsScreen: React.FC<Props> = ({ navigation }) => {
 export default SettingsScreen;
 
 const styles = StyleSheet.create({
-  background: {
-    flex: 1,
-  },
+  background: { flex: 1 },
   container: {
     flex: 1,
     paddingHorizontal: 16,
     paddingTop: 50,
     paddingBottom: 24,
   },
-
   header: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -187,7 +187,6 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: '#1A4BA5',
   },
-
   cardWrapper: {
     alignSelf: 'center',
     width: CARD_WIDTH,
@@ -207,7 +206,6 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
     justifyContent: 'center',
   },
-
   row: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -218,7 +216,6 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: '#123352',
   },
-
   deleteTitle: {
     fontSize: 17,
     fontWeight: '700',
