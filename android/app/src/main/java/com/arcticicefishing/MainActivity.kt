@@ -1,4 +1,4 @@
-package com.ice.catcher.arctic.duel
+package com.arcticicefishing
 
 import com.facebook.react.ReactActivity
 import com.facebook.react.ReactActivityDelegate

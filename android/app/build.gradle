@@ -77,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.ice.catcher.arctic.duel"
+    namespace "com.arcticicefishing"
     defaultConfig {
-        applicationId "com.ice.catcher.arctic.duel"
+        applicationId "com.arcticicefishing"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
