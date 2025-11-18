@@ -34,7 +34,7 @@ const PAGES: OnboardingPage[] = [
   {
     id: 1,
     topImage: ONB_1_TOP,
-    text: "Hello, I'm Aria, your guide through the icy expanses.\nIt's simple here — choose the weather, add players, and let's start the game.",
+    text: "Hello, I'm Alex, your guide through the icy expanses.\nIt's simple here — choose the weather, add players, and let's start the game.",
     buttonLabel: 'CONTINUE',
   },
   {

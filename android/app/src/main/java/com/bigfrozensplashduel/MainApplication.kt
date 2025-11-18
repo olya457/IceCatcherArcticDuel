@@ -1,4 +1,4 @@
-package com.arcticicefishing
+package com.bigfrozensplashduel
 
 import android.app.Application
 import com.facebook.react.PackageList
